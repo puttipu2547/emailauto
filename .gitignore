@@ -1,0 +1,12 @@
+.env
+__pycache__/
+data/
+php-host/private/config.php
+php-host/private/uploads/
+.tools/
+dist/
+.env
+php-host/config.php
+php-host/.user.ini
+__pycache__/
+*.log

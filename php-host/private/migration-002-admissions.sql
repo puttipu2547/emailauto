@@ -1,0 +1,26 @@
+-- Additive migration only. Does not alter or delete existing tables.
+CREATE TABLE IF NOT EXISTS admission_sources (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(200) NOT NULL,
+  category VARCHAR(32) NOT NULL,
+  programme VARCHAR(200) NOT NULL DEFAULT '',
+  academic_year VARCHAR(20) NOT NULL DEFAULT '',
+  intake VARCHAR(100) NOT NULL DEFAULT '',
+  source_url VARCHAR(1500) NOT NULL DEFAULT '',
+  valid_from DATE DEFAULT NULL,
+  valid_until DATE DEFAULT NULL,
+  extracted_text MEDIUMTEXT NOT NULL,
+  answer TEXT NOT NULL,
+  keywords TEXT NOT NULL,
+  status VARCHAR(16) NOT NULL DEFAULT 'draft',
+  filename VARCHAR(80) DEFAULT NULL,
+  original_name VARCHAR(255) DEFAULT NULL,
+  file_bytes INT UNSIGNED NOT NULL DEFAULT 0,
+  file_sha256 CHAR(64) DEFAULT NULL,
+  extraction_note TEXT NOT NULL,
+  revision INT UNSIGNED NOT NULL DEFAULT 1,
+  approved_at DATETIME DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY source_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

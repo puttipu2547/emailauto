@@ -1,0 +1,7 @@
+{
+  "name": "admissions/desk",
+  "description": "Local PDF text extraction for admissions knowledge",
+  "type": "project",
+  "require": {"php": "^8.4", "smalot/pdfparser": "^2.12"},
+  "config": {"allow-plugins": {}, "sort-packages": true}
+}
